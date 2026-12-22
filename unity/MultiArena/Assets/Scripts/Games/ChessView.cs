@@ -70,9 +70,9 @@ namespace MultiArena.Games
             for (var i = 0; i < 8; i++)
             {
                 var file = Ui.Label(Stage, ((char)('a' + i)).ToString(), 16, Ui.Muted);
-                Ui.At(file.Rt(), Pos(i) + new Vector2(0, -S / 2 - 14), new Vector2(S, 20));
+                Ui.At(file.Rt(), Pos(Flipped ? 56 + i : i) + new Vector2(0, -S / 2 - 14), new Vector2(S, 20));
                 var rank = Ui.Label(Stage, ((char)('1' + i)).ToString(), 16, Ui.Muted);
-                Ui.At(rank.Rt(), Pos(i * 8) + new Vector2(-S / 2 - 14, 0), new Vector2(20, S));
+                Ui.At(rank.Rt(), Pos(Flipped ? i * 8 + 7 : i * 8) + new Vector2(-S / 2 - 14, 0), new Vector2(20, S));
             }
 
             _marks = Ui.NewRect(Stage, "Marks");

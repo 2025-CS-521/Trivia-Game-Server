@@ -14,7 +14,7 @@ namespace MultiArena.Games
         private Text _score;
         private float _fw = 800f, _fh = 480f;
         private int _dir, _sentDir = 99;
-        private bool _btnUp, _btnDown;
+        private bool _btnUp, _btnDown, _over;
 
         public override void Build()
         {
@@ -62,6 +62,7 @@ namespace MultiArena.Games
 
         protected override void Frame(float dt)
         {
+            if (_over) return; // the room is closed: a move would only be answered with an error
             // server y grows downwards, so "up" is -1
             var d = KeyboardDir();
             if (_btnUp) d = -1;
@@ -75,6 +76,7 @@ namespace MultiArena.Games
 
         public override void OnState(JNode state)
         {
+            _over = state["over"].Bool;
             var s = state["snapshot"];
             _fw = s["w"].Flt;
             _fh = s["h"].Flt;

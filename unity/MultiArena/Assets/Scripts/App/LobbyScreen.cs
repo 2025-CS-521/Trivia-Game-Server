@@ -8,7 +8,7 @@ namespace MultiArena.App
 {
     public sealed class LobbyScreen : ScreenBase
     {
-        private const float CardW = 290f, CardH = 172f, Gap = 18f;
+        private const float CardW = 284f, CardH = 186f, Gap = 14f;
 
         private RectTransform _grid, _overlay, _boardList;
         private Text _boardTitle, _boardEmpty;
@@ -91,6 +91,10 @@ namespace MultiArena.App
         {
             var n = Ui.Label(c, name, 23, Ui.Text, TextAnchor.MiddleLeft, FontStyle.Bold);
             Ui.Anchored(n.Rt(), new Vector2(0, 1), new Vector2(1, 1), new Vector2(82, -42), new Vector2(-12, -14));
+            n.resizeTextForBestFit = true; // long names shrink to one line instead of wrapping over the subtitle
+            n.resizeTextMinSize = 12;
+            n.resizeTextMaxSize = 23;
+            n.verticalOverflow = VerticalWrapMode.Truncate;
             var s = Ui.Label(c, sub, 15, Ui.Muted, TextAnchor.MiddleLeft);
             Ui.Anchored(s.Rt(), new Vector2(0, 1), new Vector2(1, 1), new Vector2(82, -66), new Vector2(-12, -42));
         }
@@ -98,7 +102,7 @@ namespace MultiArena.App
         private static void Desc(RectTransform c, string text)
         {
             var d = Ui.Label(c, text, 15, Ui.Muted, TextAnchor.UpperLeft);
-            Ui.Anchored(d.Rt(), Vector2.zero, Vector2.one, new Vector2(16, 62), new Vector2(-16, -82));
+            Ui.Anchored(d.Rt(), Vector2.zero, Vector2.one, new Vector2(16, 58), new Vector2(-16, -76));
         }
 
         private void AddGameCard(JNode g)
@@ -129,6 +133,7 @@ namespace MultiArena.App
             switch (msg["t"].Str)
             {
                 case "games":
+                    if (_cards > 1) break; // already listed (reply to an earlier lobby visit)
                     foreach (var g in msg["games"]) AddGameCard(g);
                     break;
                 case "leaderboard":
@@ -217,7 +222,7 @@ namespace MultiArena.App
             Ui.At(h.Rt(), new Vector2(0, -60), new Vector2(560, 50));
 
             var canStart = room["seat"].Int == 0 && n >= min && n < max;
-            var leave = Ui.Btn(card.transform, "Leave", Ui.Bad, () => App.Net.Send("t", "leave"), 22);
+            var leave = Ui.Btn(card.transform, "Leave", Ui.Bad, () => App.LeaveRoom(), 22);
             Ui.At(leave.Rt(), new Vector2(canStart ? 110 : 0, -140), new Vector2(200, 54));
             if (canStart)
             {

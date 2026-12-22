@@ -5,10 +5,16 @@
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+    <NoWarn>$(NoWarn);CS8600;CS8601;CS8602;CS8603;CS8604;CS8618;CS8625;CS8632</NoWarn>
   </PropertyGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\MultiArena.Core\MultiArena.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- one implementation of LAN discovery, shared with the Unity client -->
+    <Compile Include="..\..\unity\MultiArena\Assets\Scripts\Net\*.cs" LinkBase="UnityNet" />
   </ItemGroup>
 
 </Project>

@@ -11,7 +11,7 @@ LAN discovery: send the UDP datagram `MULTIARENA_DISCOVER` to port **7778**; ser
 |---|---|---|
 | `hello` | `name` (1-20 chars) | Set display name. Server replies `welcome`. |
 | `games` | – | Reply `games`. |
-| `ping` | – | Reply `pong`. |
+| `ping` | – | Reply `pong`. The Unity client sends one every 3 s as a heartbeat. |
 | `quick` | `game` | Join an open room for that game or create one. |
 | `create` | `game` | Create a room and join it. |
 | `join` | `room` | Join a specific room. |
@@ -31,13 +31,17 @@ Games with a fixed size start when full. Variable-size games (Ludo 2-4, Archery 
 | `games` | `games[]`: `{id,name,minPlayers,maxPlayers,realTime,description}` |
 | `room` | `id`, `game`, `seat`, `players[]`, `started`, `min`, `max` (sent on every roster change) |
 | `state` | `room`, `game`, `turn` (seat, or -1 for real-time/finished), `over`, `winner` (-1 = none/draw), `scores[]`, `snapshot` |
-| `forfeit` | `room`, `winner` – opponent left a 2-player game; you win. |
+| `forfeit` | `room`, `winner` – everyone else left the match; you win. |
+| `aborted` | `room`, `msg` – a player left and 2 or more remain; the match ends without a winner and is not recorded. |
 | `left`, `pong` | – |
 | `chat` | `from`, `text` |
 | `leaderboard` | `game`, `rows[]`: `{name,games,wins}` |
 | `error` | `msg` |
 
-When `over` is `true` the room is already released: the client may immediately send `quick` again.
+After sending `leave`, ignore `room`, `state`, `forfeit` and `aborted` until `left` arrives: they were sent before the server processed the request.
+A client that falls more than 1024 messages behind is disconnected.
+
+When `over` is `true`, or after `forfeit` / `aborted`, the room is already released: the client may immediately send `quick` again.
 Real-time games (Pong) push `state` ~30 times a second; turn-based games push one `state` per accepted move.
 
 ## Moves (`m`) and snapshots

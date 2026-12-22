@@ -103,6 +103,7 @@ public sealed class ArenaServer : IDisposable
                     Handle(c, doc.RootElement);
                 }
                 catch (JsonException) { c.Error("Invalid JSON"); }
+                catch (InvalidOperationException) { c.Error("Invalid text encoding"); } // e.g. a lone surrogate "\ud800"
             }
         }
         catch (IOException) { }
@@ -117,6 +118,7 @@ public sealed class ArenaServer : IDisposable
     public void Handle(ClientConnection c, JsonElement msg)
     {
         if (!J2.TryString(msg, "t", out var t)) { c.Error("Missing 't'"); return; }
+        var current = c.Room; // read once: another thread clears c.Room when the match ends
         switch (t)
         {
             case "hello":
@@ -160,19 +162,19 @@ public sealed class ArenaServer : IDisposable
                 break;
             }
             case "start":
-                if (c.Room == null) c.Error("Not in a room"); else c.Room.Start(c);
+                if (current == null) c.Error("Not in a room"); else current.Start(c);
                 break;
             case "leave":
-                c.Room?.Leave(c);
+                current?.Leave(c);
                 c.Send(new { t = "left" });
                 break;
             case "move":
-                if (c.Room == null) { c.Error("Not in a room"); break; }
+                if (current == null) { c.Error("Not in a room"); break; }
                 if (!msg.TryGetProperty("m", out var m)) { c.Error("Missing 'm'"); break; }
-                c.Room.HandleMove(c, m);
+                current.HandleMove(c, m);
                 break;
             case "chat":
-                if (c.Room != null && J2.TryString(msg, "text", out var text) && text.Length <= 200) c.Room.Chat(c, text);
+                if (current != null && J2.TryString(msg, "text", out var text) && text.Length <= 200) current.Chat(c, text);
                 break;
             case "leaderboard":
             {

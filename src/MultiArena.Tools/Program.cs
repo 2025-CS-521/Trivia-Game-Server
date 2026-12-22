@@ -20,7 +20,7 @@ switch (args[0])
     {
         var found = await Discovery.FindServers(int.Parse(Arg("--udp", "7778")), TimeSpan.FromSeconds(2));
         if (found.Count == 0) Console.WriteLine("No servers found.");
-        foreach (var (addr, port, name) in found) Console.WriteLine($"{name} at {addr}:{port}");
+        foreach (var s in found) Console.WriteLine($"{s.Name} at {s.Address}:{s.Port}");
         return found.Count > 0 ? 0 : 2;
     }
     case "bot":

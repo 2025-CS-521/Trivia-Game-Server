@@ -20,6 +20,7 @@ public sealed class Room
 
     private readonly TimeSpan _lobbyWait;
     private bool _countdownScheduled;
+    private int _countdownVersion; // bumped to cancel a pending countdown
 
     public Room(string id, GameInfo info, ResultStore store, TimeSpan lobbyWait)
     {
@@ -42,21 +43,24 @@ public sealed class Room
             _players.Add(c);
             BroadcastRoomLocked();
             if (_players.Count == Info.MaxPlayers) StartLocked();
-            else if (_players.Count >= Info.MinPlayers && !_countdownScheduled)
-            {
-                // Variable-size games (Ludo, Archery): auto-start shortly after the minimum is reached.
-                _countdownScheduled = true;
-                _ = Task.Run(async () =>
-                {
-                    await Task.Delay(_lobbyWait);
-                    lock (_lock)
-                    {
-                        if (!Started && !Finished && _players.Count >= Info.MinPlayers) StartLocked();
-                    }
-                });
-            }
+            else if (_players.Count >= Info.MinPlayers && !_countdownScheduled) ScheduleStartLocked();
             return true;
         }
+    }
+
+    /// <summary>Variable-size games (Ludo, Archery): auto-start shortly after the minimum is reached.</summary>
+    private void ScheduleStartLocked()
+    {
+        _countdownScheduled = true;
+        var version = ++_countdownVersion;
+        _ = Task.Run(async () =>
+        {
+            await Task.Delay(_lobbyWait);
+            lock (_lock)
+            {
+                if (version == _countdownVersion && !Started && !Finished) StartLocked();
+            }
+        });
     }
 
     public bool Start(ClientConnection requester)
@@ -139,20 +143,31 @@ public sealed class Room
             c.Seat = -1;
             if (Started && !Finished && Game != null && !Game.IsOver)
             {
-                // Two-player games: the remaining player wins by forfeit. Larger games are aborted.
-                if (Info.MaxPlayers == 2 && _players.Count == 1)
+                // One player left: they win by forfeit. Several left: the match is aborted. Either way they are told.
+                if (_players.Count == 1)
                 {
                     Record(_players[0].Name, namesBefore);
-                    foreach (var p in _players) p.Send(new { t = "forfeit", room = Id, winner = p.Name });
                 }
                 Finished = true;
                 _ticker?.Cancel();
-                foreach (var p in _players) { p.Room = null; p.Seat = -1; }
+                // Release before notifying (as in FinishLocked) so the players can re-queue immediately.
+                var remaining = _players.ToList();
+                foreach (var p in remaining) { p.Room = null; p.Seat = -1; }
                 _players.Clear();
+                foreach (var p in remaining)
+                {
+                    if (remaining.Count == 1) p.Send(new { t = "forfeit", room = Id, winner = p.Name });
+                    else p.Send(new { t = "aborted", room = Id, msg = c.Name + " left the match" });
+                }
             }
             else if (!Started)
             {
                 for (var i = 0; i < _players.Count; i++) _players[i].Seat = i;
+                if (_players.Count < Info.MinPlayers)
+                {
+                    _countdownVersion++; // cancel; the next join that reaches the minimum starts a fresh countdown
+                    _countdownScheduled = false;
+                }
                 BroadcastRoomLocked();
                 if (_players.Count == 0) Finished = true;
             }

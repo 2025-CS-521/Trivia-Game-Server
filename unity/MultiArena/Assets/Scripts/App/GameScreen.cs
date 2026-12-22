@@ -58,7 +58,7 @@ namespace MultiArena.App
 
         private void LeaveGame()
         {
-            App.Net.Send("t", "leave");
+            App.LeaveRoom();
             App.Show(new LobbyScreen());
         }
 
@@ -90,6 +90,10 @@ namespace MultiArena.App
                     SetStatus("Your opponent left", Ui.Good);
                     ShowResult(1, "Your opponent left the match");
                     break;
+                case "aborted":
+                    SetStatus("Match ended", Ui.PanelLight);
+                    ShowResult(0, msg["msg"].Str, "MATCH ENDED");
+                    break;
                 case "error":
                     App.Toast(msg["msg"].Str, true);
                     break;
@@ -117,7 +121,7 @@ namespace MultiArena.App
             SetStatus(_view.Status, mine ? Ui.Dim(Ui.Good, 0.65f) : Ui.PanelLight);
         }
 
-        private void ShowResult(int kind, string detail)
+        private void ShowResult(int kind, string detail, string title = null)
         {
             if (_over) return;
             _over = true;
@@ -129,7 +133,7 @@ namespace MultiArena.App
             var card = Ui.Card(dim.transform, "Card", Ui.Panel);
             Ui.At(card.Rt(), Vector2.zero, new Vector2(520, 330));
             var col = kind > 0 ? Ui.Good : kind < 0 ? Ui.Bad : Ui.Accent;
-            var banner = Ui.Label(card.transform, kind > 0 ? "VICTORY" : kind < 0 ? "DEFEAT" : "DRAW", 56, col, TextAnchor.MiddleCenter, FontStyle.Bold);
+            var banner = Ui.Label(card.transform, title ?? (kind > 0 ? "VICTORY" : kind < 0 ? "DEFEAT" : "DRAW"), 56, col, TextAnchor.MiddleCenter, FontStyle.Bold);
             Ui.At(banner.Rt(), new Vector2(0, 95), new Vector2(480, 80));
             var d = Ui.Label(card.transform, detail, 22, Ui.Muted);
             Ui.At(d.Rt(), new Vector2(0, 38), new Vector2(480, 40));

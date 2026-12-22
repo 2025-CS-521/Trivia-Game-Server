@@ -36,6 +36,7 @@ namespace MultiArena.App
         public AudioSource Audio { get; private set; }
         public JNode LastRoom = JNode.Null;
         public string PlayerName = "";
+        private int _pendingLeaves; // "leave" requests the server has not confirmed with "left" yet
 
         private RectTransform _content, _overlay;
         private CanvasGroup _group;
@@ -71,7 +72,7 @@ namespace MultiArena.App
                 cam.backgroundColor = Ui.Bg;
                 cam.transform.SetParent(transform, false);
             }
-            if (Object.FindObjectOfType<EventSystem>() == null)
+            if (EventSystem.current == null)
             {
                 var es = new GameObject("EventSystem", typeof(EventSystem));
                 es.transform.SetParent(transform, false);
@@ -170,8 +171,7 @@ namespace MultiArena.App
         /// <summary>Short message at the bottom of the screen. Replaces any toast already showing.</summary>
         public void Toast(string message, bool error = false)
         {
-            foreach (var old in _toasts) Destroy(old.Rt.gameObject);
-            _toasts.Clear();
+            ClearToasts();
             var card = Ui.Card(_overlay, "Toast", error ? new Color(0.55f, 0.13f, 0.17f, 0.97f) : new Color(0.16f, 0.19f, 0.34f, 0.97f));
             var rt = card.Rt();
             rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 0f);
@@ -185,6 +185,12 @@ namespace MultiArena.App
             _toasts.Add(new ToastItem { Rt = rt, Group = group });
         }
 
+        private void ClearToasts()
+        {
+            foreach (var old in _toasts) Destroy(old.Rt.gameObject);
+            _toasts.Clear();
+        }
+
         private void OnDestroy()
         {
             if (I == this) Net.Close();
@@ -194,6 +200,9 @@ namespace MultiArena.App
 
         public void Show(ScreenBase screen)
         {
+            // the lobby is useless offline (Mochi keeps running after a disconnect, then returns here)
+            if (screen is LobbyScreen && !Net.Connected) screen = new ConnectScreen("Connection to the server was lost");
+            if (screen is GameScreen) ClearToasts(); // "Looking for a match..." must not cover the board
             _screen?.Destroy();
             Ui.Clear(_content);
             _screen = screen;
@@ -203,9 +212,25 @@ namespace MultiArena.App
             screen.Build();
         }
 
+        /// <summary>Leaves the current room. Messages about it that are still in flight are ignored until the server confirms.</summary>
+        public void LeaveRoom()
+        {
+            if (!Net.Connected) return;
+            _pendingLeaves++;
+            LastRoom = JNode.Null;
+            Net.Send("t", "leave");
+        }
+
         private void Handle(JNode msg)
         {
             var t = msg["t"].Str;
+            if (t == "_connected" || t == "_disconnected") _pendingLeaves = 0;
+            if (_pendingLeaves > 0)
+            {
+                // TCP keeps order: everything that arrives before "left" belongs to the room we already left.
+                if (t == "room" || t == "state" || t == "forfeit" || t == "aborted") return;
+                if (t == "left") _pendingLeaves--;
+            }
             if (t == "room") LastRoom = msg;
             if (t == "_disconnected" && !(_screen is ConnectScreen) && !(_screen is EchoPetScreen))
             {

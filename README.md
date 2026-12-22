@@ -42,7 +42,7 @@ cd data-science && python -m unittest discover -s tests
 .github/workflows/ci.yml   build + test (.NET and Python)
 database/schema.sql        SQLite schema, leaderboard view
 data-science/              import_results.py, analytics.py (Elo, win rates), scraper.py, experiments/
-docs/                      protocol.md (wire format), architecture.md
+docs/                      issues, solutions, code base guide, protocol, architecture
 frontend/                  leaderboard dashboard (static; reads data/stats.json)
 src/MultiArena.Core/       game rules only, no I/O
 src/MultiArena.Server/     sockets, rooms, matchmaking, tick loop, result log
@@ -50,6 +50,11 @@ src/MultiArena.Tools/      LAN discovery + AI bots
 tests/MultiArena.Tests/    xunit: rules, TCP integration, Unity networking layer
 unity/MultiArena/          the Unity project (all UI built in code, no scenes/prefabs to author)
 ```
+
+## Playing on two laptops
+
+Start the server on one PC. It prints the address other devices must use (`127.0.0.1` only works on the same PC). If they cannot connect, allow
+ports 7777/TCP and 7778/UDP through the host's firewall: see [Solution 2](docs/02-solutions.md#solution-2-make-the-server-reachable-and-say-what-is-wrong).
 
 ## Data pipeline
 
@@ -61,4 +66,13 @@ python analytics.py export ../frontend/data/stats.json    # then: cd ../frontend
 python scraper.py                                         # optional: fetch rules summaries (needs internet)
 ```
 
-See [docs/protocol.md](docs/protocol.md) for the wire protocol and [docs/architecture.md](docs/architecture.md) for the design.
+## Documentation
+
+Read in this order:
+
+1. [docs/01-issues.md](docs/01-issues.md): the network faults that were found, with evidence
+2. [docs/02-solutions.md](docs/02-solutions.md): how each was fixed, the theory, and viva questions
+3. [docs/03-codebase-guide.md](docs/03-codebase-guide.md): the whole code base with diagrams, demo steps and troubleshooting
+4. [docs/04-how-to-play.md](docs/04-how-to-play.md): how to run, connect and play each game
+
+Reference: [docs/protocol.md](docs/protocol.md) (wire format), [docs/architecture.md](docs/architecture.md) (design summary).

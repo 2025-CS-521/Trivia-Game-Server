@@ -51,6 +51,9 @@ public sealed class Bot
                 case "forfeit":
                     Console.WriteLine($"[{_name}] opponent left");
                     return;
+                case "aborted":
+                    Console.WriteLine($"[{_name}] match aborted: {root.GetProperty("msg").GetString()}");
+                    return;
                 case "state":
                     var over = root.GetProperty("over").GetBoolean();
                     if (over)

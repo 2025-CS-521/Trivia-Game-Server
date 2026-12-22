@@ -16,6 +16,7 @@ public sealed class ResultStore
     private readonly string? _path;
     private readonly List<GameResultRecord> _all = new();
     private readonly object _lock = new();
+    private string _unsaved = ""; // lines that could not be written yet; retried with the next result
 
     public ResultStore(string? path)
     {
@@ -40,7 +41,18 @@ public sealed class ResultStore
         lock (_lock)
         {
             _all.Add(r);
-            if (_path != null) File.AppendAllText(_path, JsonSerializer.Serialize(r, Opts) + "\n");
+            if (_path == null) return;
+            _unsaved += JsonSerializer.Serialize(r, Opts) + "\n";
+            try
+            {
+                File.AppendAllText(_path, _unsaved);
+                _unsaved = "";
+            }
+            catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+            {
+                // A storage problem must never break a live match (this runs inside the room's lock).
+                Console.Error.WriteLine($"Could not write {_path}, will retry after the next match: {e.Message}");
+            }
         }
     }
 

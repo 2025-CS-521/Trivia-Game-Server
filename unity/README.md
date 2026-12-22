@@ -40,8 +40,9 @@ aspect ratio. Everything is mouse-driven (touch also works if you later build fo
 ## Notes
 * Input: works with the old Input Manager, the new Input System, or both (the EventSystem module is chosen by define).
 * Microphone permission is requested on Android/iOS the first time you press Talk.
-* Not verified inside the Unity editor: this project was authored without Unity available. The scripts are type-checked against
-  UnityEngine API stubs, and the networking layer is tested against the real server, but please report anything odd on first Play.
+* Verified as a Windows desktop build made with Unity 6000.6.7f1: all seven games were started from the lobby against the real server, and
+  every game except Solitaire was played to the end. Unity 2022.3, macOS, Linux, Android and iOS builds have not been tested.
+* WebGL is not supported: browsers do not allow raw TCP sockets.
 
 ## UI and Mochi animation
 
