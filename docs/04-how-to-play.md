@@ -2,6 +2,9 @@
 
 **Quick version:** start the server, open the Unity project and press Play, connect, choose a game. No second player? Start a bot.
 
+**On Windows, the easiest way:** double-click `run.bat` in the project's main folder. It builds the project and offers a menu to start the
+server, the game and bots, or to find servers. It uses the default port, 7777. The sections below explain the same steps by hand.
+
 ## 1. What you need
 
 | For | Install |
@@ -32,7 +35,7 @@ It prints the addresses to use. **Keep this window open while playing.** Press `
 **As a normal program** (best for a second player or laptop)
 
 1. In Unity open **File > Build Settings** (called **Build Profiles** in Unity 6).
-2. Choose Windows, press **Build**, and select an empty folder.
+2. Choose Windows, press **Build**, and select the folder `unity/MultiArena/Builds` (create it). `run.bat` looks for the game there.
 3. Run `MultiArena.exe`. To play on another laptop, copy the **whole** folder, not only the `.exe`.
 
 ## 4. Connect

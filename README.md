@@ -21,6 +21,8 @@ the same code also builds for Android/iOS. On a laptop: every game is playable w
 
 ## Quick start
 
+On Windows, double-click `run.bat` for a menu that starts the server, the game and bots. By hand:
+
 ```bash
 # 1. server (needs the .NET SDK, 10.0)
 dotnet run --project src/MultiArena.Server            # TCP 7777, UDP discovery 7778, results -> results.jsonl

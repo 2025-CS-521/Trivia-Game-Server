@@ -378,7 +378,8 @@ covered by automated tests.
 | `Scripts/Games/*View.cs`, `LudoBoard.cs` | One view per game, and the Ludo board geometry |
 | `Scripts/UI/Ui.cs`, `Fx.cs`, `Kb.cs` | Interface building blocks, particles, keyboard input |
 | `Packages/manifest.json`, `ProjectSettings/ProjectVersion.txt` | Unity packages and version |
-| **Other folders** | |
+| **Other files** | |
+| `run.bat` | Windows menu to start the server, the game and bots |
 | `database/schema.sql` | Tables, view and the list of games |
 | `data-science/` | Section 7 |
 | `frontend/index.html`, `frontend/data/stats.json` | Web leaderboard and its data |
