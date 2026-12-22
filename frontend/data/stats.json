@@ -1,0 +1,191 @@
+{
+  "games": [
+    {
+      "id": "archery",
+      "name": "Competitive Archery",
+      "matches": 5,
+      "avg_duration_sec": 0.03,
+      "draws": 2
+    },
+    {
+      "id": "connect4",
+      "name": "Connect Four",
+      "matches": 6,
+      "avg_duration_sec": 0.01,
+      "draws": 0
+    },
+    {
+      "id": "ludo",
+      "name": "Ludo",
+      "matches": 0,
+      "avg_duration_sec": 0,
+      "draws": 1
+    },
+    {
+      "id": "pong",
+      "name": "Pong",
+      "matches": 1,
+      "avg_duration_sec": 167.32,
+      "draws": 0
+    },
+    {
+      "id": "solitaire",
+      "name": "Solitaire (Klondike)",
+      "matches": 0,
+      "avg_duration_sec": 0,
+      "draws": 1
+    },
+    {
+      "id": "tictactoe",
+      "name": "Tic-Tac-Toe",
+      "matches": 5,
+      "avg_duration_sec": 0.02,
+      "draws": 0
+    }
+  ],
+  "leaderboards": {
+    "archery": [
+      {
+        "name": "A1",
+        "games": 5,
+        "wins": 3,
+        "win_pct": 60.0,
+        "avg_score": 48.2
+      },
+      {
+        "name": "A2",
+        "games": 5,
+        "wins": 0,
+        "win_pct": 0.0,
+        "avg_score": 47.6
+      },
+      {
+        "name": "A3",
+        "games": 5,
+        "wins": 0,
+        "win_pct": 0.0,
+        "avg_score": 47.4
+      }
+    ],
+    "connect4": [
+      {
+        "name": "Bconnect41",
+        "games": 6,
+        "wins": 5,
+        "win_pct": 83.3,
+        "avg_score": 0.83
+      },
+      {
+        "name": "Bconnect42",
+        "games": 6,
+        "wins": 1,
+        "win_pct": 16.7,
+        "avg_score": 0.17
+      }
+    ],
+    "ludo": [],
+    "pong": [
+      {
+        "name": "Bpong1",
+        "games": 1,
+        "wins": 1,
+        "win_pct": 100.0,
+        "avg_score": 7.0
+      },
+      {
+        "name": "Bpong2",
+        "games": 1,
+        "wins": 0,
+        "win_pct": 0.0,
+        "avg_score": 3.0
+      }
+    ],
+    "solitaire": [],
+    "tictactoe": [
+      {
+        "name": "Btictactoe1",
+        "games": 4,
+        "wins": 2,
+        "win_pct": 50.0,
+        "avg_score": 0.5
+      },
+      {
+        "name": "Btictactoe2",
+        "games": 4,
+        "wins": 2,
+        "win_pct": 50.0,
+        "avg_score": 0.5
+      },
+      {
+        "name": "X2",
+        "games": 1,
+        "wins": 1,
+        "win_pct": 100.0,
+        "avg_score": 1.0
+      },
+      {
+        "name": "X1",
+        "games": 1,
+        "wins": 0,
+        "win_pct": 0.0,
+        "avg_score": 0.0
+      }
+    ]
+  },
+  "elo": {
+    "archery": [
+      {
+        "name": "A1",
+        "elo": 1044.8
+      },
+      {
+        "name": "A2",
+        "elo": 977.6
+      },
+      {
+        "name": "A3",
+        "elo": 977.6
+      }
+    ],
+    "connect4": [
+      {
+        "name": "Bconnect41",
+        "elo": 1047.7
+      },
+      {
+        "name": "Bconnect42",
+        "elo": 952.3
+      }
+    ],
+    "ludo": [],
+    "pong": [
+      {
+        "name": "Bpong1",
+        "elo": 1016.0
+      },
+      {
+        "name": "Bpong2",
+        "elo": 984.0
+      }
+    ],
+    "solitaire": [],
+    "tictactoe": [
+      {
+        "name": "X2",
+        "elo": 1016.0
+      },
+      {
+        "name": "Btictactoe2",
+        "elo": 1000.3
+      },
+      {
+        "name": "Btictactoe1",
+        "elo": 999.7
+      },
+      {
+        "name": "X1",
+        "elo": 984.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  dotnet:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Restore
+        run: dotnet restore src/MultiArena.sln
+      - name: Build
+        run: dotnet build src/MultiArena.sln --no-restore -c Release
+      - name: Test
+        run: dotnet test src/MultiArena.sln --no-build -c Release
+
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test data-science pipeline
+        working-directory: data-science
+        run: python -m unittest discover -s tests -v

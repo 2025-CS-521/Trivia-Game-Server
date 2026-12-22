@@ -1,0 +1,6 @@
+{
+  "files.exclude": { "**/bin": true, "**/obj": true, "**/__pycache__": true },
+  "dotnet.defaultSolution": "src/MultiArena.sln",
+  "python.testing.unittestEnabled": true,
+  "python.testing.unittestArgs": ["-v", "-s", "data-science/tests", "-p", "test_*.py"]
+}

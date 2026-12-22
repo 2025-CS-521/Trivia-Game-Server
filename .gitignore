@@ -1,0 +1,30 @@
+# .NET
+bin/
+obj/
+.vs/
+*.user
+# Python
+__pycache__/
+*.pyc
+.venv/
+# Data
+*.db
+*.db-journal
+results.jsonl
+.env
+# Unity
+unity/MultiArena/[Ll]ibrary/
+unity/MultiArena/[Tt]emp/
+unity/MultiArena/[Oo]bj/
+unity/MultiArena/[Bb]uild/
+unity/MultiArena/[Bb]uilds/
+unity/MultiArena/[Ll]ogs/
+unity/MultiArena/[Uu]ser[Ss]ettings/
+unity/MultiArena/.vs/
+unity/MultiArena/*.csproj
+unity/MultiArena/*.sln
+unity/MultiArena/*.suo
+unity/MultiArena/*.pidb
+unity/MultiArena/*.userprefs
+unity/MultiArena/*.apk
+unity/MultiArena/*.aab
