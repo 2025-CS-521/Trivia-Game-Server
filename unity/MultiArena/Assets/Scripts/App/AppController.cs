@@ -90,7 +90,8 @@ namespace MultiArena.App
             var scaler = canvasGo.GetComponent<CanvasScaler>();
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(1280, 720);
-            scaler.matchWidthOrHeight = 0.5f;
+            // never less than 1280x720 units, so nothing is cut off on wide phones or 4:3 screens
+            scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
 
             var bg = Ui.Box(canvasGo.transform, "Background", Color.white);
             bg.sprite = Ui.Gradient;

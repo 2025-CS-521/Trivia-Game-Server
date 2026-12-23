@@ -38,6 +38,9 @@ namespace MultiArena.EditorTools
             PlayerSettings.defaultScreenWidth = 1280;
             PlayerSettings.defaultScreenHeight = 720;
             PlayerSettings.resizableWindow = true;
+            // phones: the layout is landscape only, and must stay clear of the camera notch
+            PlayerSettings.defaultInterfaceOrientation = UIOrientation.LandscapeLeft;
+            PlayerSettings.Android.renderOutsideSafeArea = false;
             PlayerSettings.companyName = "MultiArena";
             PlayerSettings.productName = "MultiArena";
 
